@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSAT Matematika Kelas 5 - SDN PLOSOBUDEN</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   CSS VARIABLES & RESET
+   ============================================= */
+:root {
+  --primary: #1565C0;
+  --primary-light: #1E88E5;
+  --primary-dark: #0D47A1;
+  --accent: #FF6F00;
+  --accent-light: #FFA000;
+  --success: #2E7D32;
+  --danger: #C62828;
+  --warning: #F57F17;
+  --bg: #F0F4FF;
+  --card: #FFFFFF;
+  --text: #1A237E;
+  --text-muted: #546E7A;
+  --border: #BBDEFB;
+  --shadow: 0 4px 20px rgba(21,101,192,0.12);
+  --shadow-lg: 0 8px 40px rgba(21,101,192,0.18);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  /* answered/unanswered/doubt colors */
+  --answered: #1565C0;
+  --unanswered: #E3E8F0;
+  --doubt: #FF6F00;
+}
+[data-theme="dark"] {
+  --primary: #42A5F5;
+  --primary-light: #64B5F6;
+  --primary-dark: #1565C0;
+  --accent: #FFB300;
+  --bg: #0D1B2A;
+  --card: #162032;
+  --text: #E3F2FD;
+  --text-muted: #90A4AE;
+  --border: #1E3A5F;
+  --shadow: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --unanswered: #1E3A5F;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: var(--transition);
+  overflow-x: hidden;
+}
+
+/* =============================================
+   LOADING SCREEN
+   ============================================= */
+#loadingScreen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #0D47A1 0%, #1565C0 50%, #1E88E5 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  animation: fadeOutLoading 0.5s ease 2.5s forwards;
+}
+#loadingScreen.hide { display: none; }
+.loader-logo { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 8px rgba(255,255,255,0.2); margin-bottom: 20px; animation: pulse 1.5s infinite; }
+.loader-title { color: white; font-size: 22px; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+.loader-sub { color: rgba(255,255,255,0.8); font-size: 14px; margin-bottom: 30px; }
+.loader-bar { width: 240px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; }
+.loader-fill { height: 100%; background: white; border-radius: 99px; animation: loadFill 2.3s ease forwards; }
+@keyframes loadFill { from { width: 0; } to { width: 100%; } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes fadeOutLoading { to { opacity: 0; pointer-events: none; } }
+
+/* =============================================
+   PAGES
+   ============================================= */
+.page { display: none; min-height: 100vh; padding: 20px; animation: fadeInPage 0.4s ease; }
+.page.active { display: flex; flex-direction: column; align-items: center; }
+@keyframes fadeInPage { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* =============================================
+   LOGIN PAGE
+   ============================================= */
+#loginPage { justify-content: center; background: linear-gradient(135deg, #0D47A1 0%, #1565C0 60%, #42A5F5 100%); }
+.login-card {
+  background: var(--card); border-radius: 24px; padding: 40px 36px;
+  width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  animation: slideUp 0.5s ease;
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.login-header { text-align: center; margin-bottom: 28px; }
+.login-logo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; box-shadow: var(--shadow); }
+.login-school { font-size: 18px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+.login-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.badge-exam { display: inline-block; background: linear-gradient(90deg, var(--primary), var(--primary-light)); color: white; padding: 4px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-top: 10px; letter-spacing: 0.5px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-weight: 700; font-size: 13px; color: var(--text); margin-bottom: 6px; }
+.input-wrap { position: relative; }
+.input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 16px; pointer-events: none; }
+.form-group input {
+  width: 100%; padding: 12px 14px 12px 42px; border: 2px solid var(--border);
+  border-radius: var(--radius-sm); font-family: 'Nunito', sans-serif; font-size: 15px;
+  background: var(--bg); color: var(--text); transition: var(--transition); outline: none;
+}
+.form-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(21,101,192,0.15); }
+.btn-login {
+  width: 100%; padding: 14px; background: linear-gradient(90deg, var(--primary-dark), var(--primary-light));
+  color: white; border: none; border-radius: var(--radius-sm); font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 800; cursor: pointer; transition: var(--transition); letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(21,101,192,0.35);
+}
+.btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(21,101,192,0.45); }
+.btn-login:active { transform: translateY(0); }
+.login-error {
+  background: #FFEBEE; border: 1.5px solid #FFCDD2; color: var(--danger);
+  border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; font-weight: 700;
+  margin-top: 12px; display: none; animation: shake 0.4s ease; text-align: center;
+}
+.login-error.show { display: block; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+.dev-credit { text-align: center; margin-top: 16px; font-size: 11px; color: var(--text-muted); }
+
+/* =============================================
+   INSTRUCTION PAGE
+   ============================================= */
+#instrPage { background: var(--bg); }
+.instr-card {
+  background: var(--card); border-radius: var(--radius); padding: 32px 28px;
+  width: 100%; max-width: 700px; box-shadow: var(--shadow-lg);
+}
+.instr-title { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.instr-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+.instr-list { list-style: none; margin-bottom: 24px; }
+.instr-list li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.6; }
+.instr-list li:last-child { border-bottom: none; }
+.instr-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.legend-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.legend-dot { width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0; }
+.btn-start {
+  width: 100%; padding: 14px; background: linear-gradient(90deg, var(--primary-dark), var(--primary-light));
+  color: white; border: none; border-radius: var(--radius-sm); font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 800; cursor: pointer; transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(21,101,192,0.35); letter-spacing: 0.5px;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(21,101,192,0.45); }
+
+/* =============================================
+   EXAM PAGE
+   ============================================= */
+#examPage { padding: 0; background: var(--bg); }
+.exam-header {
+  position: sticky; top: 0; z-index: 100; background: var(--card);
+  border-bottom: 2px solid var(--border); box-shadow: var(--shadow);
+  padding: 10px 20px;
+}
+.exam-header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.exam-school-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 160px; }
+.exam-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.exam-school-text .name { font-size: 13px; font-weight: 800; color: var(--primary); }
+.exam-school-text .sub { font-size: 11px; color: var(--text-muted); }
+.timer-wrap {
+  display: flex; align-items: center; gap: 8px; background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+  color: white; padding: 8px 18px; border-radius: 99px; font-size: 18px; font-weight: 800;
+  box-shadow: 0 2px 12px rgba(21,101,192,0.35); min-width: 110px; justify-content: center;
+}
+.timer-wrap.warning { background: linear-gradient(90deg, #E65100, var(--accent)); animation: timerPulse 1s infinite; }
+@keyframes timerPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.btn-icon {
+  width: 36px; height: 36px; border: 2px solid var(--border); background: var(--card);
+  border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: var(--transition); color: var(--text);
+}
+.btn-icon:hover { background: var(--primary); color: white; border-color: var(--primary); }
+.progress-section { padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--border); }
+.progress-inner { max-width: 1100px; margin: 0 auto; }
+.progress-info { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-muted); }
+.progress-bar { height: 8px; background: var(--unanswered); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); border-radius: 99px; transition: width 0.4s ease; }
+.motivation-bar { text-align: center; font-size: 12px; color: var(--primary-light); font-weight: 700; padding: 3px 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+.exam-body { max-width: 1100px; margin: 0 auto; padding: 20px; display: flex; gap: 20px; }
+
+/* Question Panel */
+.question-panel { flex: 1; min-width: 0; }
+.question-card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); margin-bottom: 16px; animation: questionSlide 0.3s ease; }
+@keyframes questionSlide { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+.question-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.q-number { background: var(--primary); color: white; padding: 4px 14px; border-radius: 99px; font-size: 13px; font-weight: 800; }
+.q-badge {
+  padding: 3px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+}
+.q-badge.lots { background: #E8F5E9; color: #2E7D32; }
+.q-badge.mots { background: #FFF8E1; color: #F57F17; }
+.q-badge.hots { background: #FCE4EC; color: #AD1457; }
+.q-topic { font-size: 11px; color: var(--text-muted); background: var(--bg); padding: 3px 10px; border-radius: 99px; font-weight: 600; }
+.question-text { font-size: 16px; line-height: 1.7; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+.question-img { width: 100%; max-width: 400px; border-radius: var(--radius-sm); margin-bottom: 16px; border: 2px solid var(--border); display: block; }
+.options-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.option-item {
+  display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px;
+  border: 2px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
+  transition: var(--transition); position: relative; overflow: hidden;
+  background: var(--bg);
+}
+.option-item:hover { border-color: var(--primary-light); background: #EBF5FF; transform: translateX(4px); }
+.option-item.selected { border-color: var(--primary); background: #E3F2FD; }
+[data-theme="dark"] .option-item:hover { background: #1E3A5F; }
+[data-theme="dark"] .option-item.selected { background: #1E3A5F; }
+.option-letter {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--primary);
+  color: white; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: var(--transition);
+}
+.option-item.selected .option-letter { background: var(--primary-dark); }
+.option-text { font-size: 14px; line-height: 1.5; padding-top: 4px; font-weight: 600; }
+
+/* Nav Buttons */
+.nav-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.btn-nav {
+  padding: 11px 22px; border: 2px solid var(--primary); background: transparent;
+  color: var(--primary); border-radius: var(--radius-sm); font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 700; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 6px;
+}
+.btn-nav:hover { background: var(--primary); color: white; }
+.btn-nav.primary { background: var(--primary); color: white; }
+.btn-nav.primary:hover { background: var(--primary-dark); }
+.btn-nav.doubt { border-color: var(--doubt); color: var(--doubt); }
+.btn-nav.doubt:hover { background: var(--doubt); color: white; }
+.btn-nav.doubt.active { background: var(--doubt); color: white; }
+.btn-nav.finish { background: linear-gradient(90deg,#C62828,#E53935); color: white; border: none; box-shadow: 0 4px 15px rgba(198,40,40,0.3); }
+.btn-nav.finish:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(198,40,40,0.4); }
+
+/* Number Grid Panel */
+.nav-panel { width: 240px; flex-shrink: 0; }
+.nav-panel-card { background: var(--card); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); position: sticky; top: 120px; }
+.nav-panel-title { font-size: 13px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+.nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px; }
+.nav-num {
+  width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; cursor: pointer; transition: var(--transition);
+  background: var(--unanswered); color: var(--text-muted); border: 2px solid transparent;
+}
+.nav-num.answered { background: var(--answered); color: white; }
+.nav-num.doubt { background: var(--doubt); color: white; }
+.nav-num.current { border-color: var(--primary-dark); transform: scale(1.1); }
+.nav-legend { font-size: 11px; }
+.clock-display { text-align: center; font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 14px; letter-spacing: 1px; }
+
+/* =============================================
+   RESULT PAGE
+   ============================================= */
+#resultPage { background: var(--bg); }
+.result-card { background: var(--card); border-radius: var(--radius); padding: 32px 28px; width: 100%; max-width: 700px; box-shadow: var(--shadow-lg); }
+.result-header { text-align: center; margin-bottom: 28px; }
+.result-score-circle {
+  width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+  color: white; box-shadow: 0 8px 30px rgba(21,101,192,0.4);
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes scaleIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.score-num { font-size: 42px; font-weight: 900; line-height: 1; }
+.score-label { font-size: 13px; opacity: 0.85; font-weight: 700; }
+.badge-predikat {
+  display: inline-block; padding: 6px 24px; border-radius: 99px; font-size: 14px; font-weight: 800;
+  margin: 8px 0; letter-spacing: 0.5px;
+}
+.badge-sangat-baik { background: #E8F5E9; color: #1B5E20; border: 2px solid #4CAF50; }
+.badge-baik { background: #E3F2FD; color: #0D47A1; border: 2px solid #1565C0; }
+.badge-cukup { background: #FFF8E1; color: #E65100; border: 2px solid #FF6F00; }
+.badge-kurang { background: #FCE4EC; color: #880E4F; border: 2px solid #E91E63; }
+.result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+.stat-box { text-align: center; padding: 14px; background: var(--bg); border-radius: var(--radius-sm); border: 2px solid var(--border); }
+.stat-num { font-size: 26px; font-weight: 900; color: var(--primary); }
+.stat-label { font-size: 11px; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
+.motivation-result { background: linear-gradient(90deg, #E3F2FD, #BBDEFB); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 20px; font-size: 14px; font-weight: 700; color: var(--primary-dark); text-align: center; border-left: 4px solid var(--primary); }
+.chart-bar { margin-bottom: 20px; }
+.chart-label { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.bar-wrap { height: 18px; background: var(--unanswered); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+.result-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-result {
+  flex: 1; padding: 12px; border: none; border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-result.print { background: linear-gradient(90deg, #2E7D32, #43A047); color: white; }
+.btn-result.review { background: linear-gradient(90deg, var(--primary-dark), var(--primary)); color: white; }
+.btn-result:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+/* Review Section */
+.review-section { margin-top: 28px; border-top: 2px solid var(--border); padding-top: 24px; }
+.review-title { font-size: 17px; font-weight: 800; color: var(--primary); margin-bottom: 16px; }
+.review-item { background: var(--bg); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 12px; border: 2px solid var(--border); }
+.review-item.correct { border-left: 4px solid var(--success); }
+.review-item.wrong { border-left: 4px solid var(--danger); }
+.review-q { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.review-answers { font-size: 13px; margin-bottom: 6px; }
+.answer-tag { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-right: 6px; }
+.answer-tag.correct { background: #E8F5E9; color: #2E7D32; }
+.answer-tag.wrong { background: #FFEBEE; color: #C62828; }
+.review-explanation { font-size: 13px; color: var(--text-muted); background: var(--card); padding: 8px 12px; border-radius: 8px; margin-top: 8px; line-height: 1.6; }
+
+/* =============================================
+   MODAL & OVERLAY
+   ============================================= */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal { background: var(--card); border-radius: var(--radius); padding: 28px; max-width: 380px; width: 100%; text-align: center; animation: popIn 0.3s cubic-bezier(0.175,0.885,0.32,1.275); }
+@keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-icon { font-size: 48px; margin-bottom: 12px; }
+.modal-title { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.modal-text { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+.modal-btns { display: flex; gap: 10px; }
+.modal-btn { flex: 1; padding: 12px; border: none; border-radius: var(--radius-sm); font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+.modal-btn.cancel { background: var(--bg); color: var(--text); border: 2px solid var(--border); }
+.modal-btn.confirm { background: linear-gradient(90deg,#C62828,#E53935); color: white; }
+.modal-btn:hover { transform: translateY(-1px); }
+
+/* =============================================
+   CONFETTI
+   ============================================= */
+.confetti-piece {
+  position: fixed; width: 10px; height: 10px; top: -10px;
+  animation: confettiFall linear forwards;
+  z-index: 9998; border-radius: 2px;
+  pointer-events: none;
+}
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* =============================================
+   PAGE HEADER (instr/result)
+   ============================================= */
+.page-header { width: 100%; max-width: 700px; display: flex; align-items: center; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+.page-header-logo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); }
+.page-header-text .school-name { font-size: 17px; font-weight: 800; color: var(--primary); }
+.page-header-text .exam-name { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.clock-chip { margin-left: auto; background: var(--primary); color: white; padding: 6px 14px; border-radius: 99px; font-size: 14px; font-weight: 800; }
+.dark-toggle { background: var(--card); border: 2px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+.dark-toggle:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* =============================================
+   SVG IMAGES (inline illustrations)
+   ============================================= */
+.svg-question { display: block; margin: 12px auto 18px; border-radius: 12px; background: #EFF8FF; padding: 10px; border: 2px solid #BBDEFB; max-width: 100%; }
+
+/* =============================================
+   PRINT STYLES
+   ============================================= */
+@media print {
+  body { background: white; color: black; }
+  .result-btns, .review-section .btn-result, #examPage, #loginPage, #instrPage { display: none !important; }
+  .result-card { box-shadow: none; }
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  .exam-body { flex-direction: column-reverse; padding: 10px; }
+  .nav-panel { width: 100%; }
+  .nav-panel-card { position: static; }
+  .result-stats { grid-template-columns: repeat(2,1fr); }
+  .login-card { padding: 28px 20px; }
+}
+@media (max-width: 480px) {
+  .question-text { font-size: 14px; }
+  .nav-btns { gap: 6px; }
+  .btn-nav { padding: 9px 14px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- =============================================
+     LOADING SCREEN
+     ============================================= -->
+<div id="loadingScreen">
+  <img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo" class="loader-logo" onerror="this.style.display='none'">
+  <div class="loader-title">SDN PLOSOBUDEN</div>
+  <div class="loader-sub">Aplikasi PSAT Matematika Kelas 5</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- =============================================
+     MODAL KONFIRMASI
+     ============================================= -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">Selesai Ujian?</div>
+    <div class="modal-text" id="confirmModalText">Yakin ingin mengakhiri ujian? Jawaban yang belum dijawab akan dianggap kosong.</div>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeModal()">Batalkan</button>
+      <button class="modal-btn confirm" onclick="finishExam()">Ya, Selesai!</button>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================
+     LOGIN PAGE
+     ============================================= -->
+<div id="loginPage" class="page active">
+  <div class="login-card">
+    <div class="login-header">
+      <img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo" class="login-logo" onerror="this.style.background='#1565C0'">
+      <div class="login-school">SDN PLOSOBUDEN</div>
+      <div class="login-sub">Tahun Pelajaran 2025/2026</div>
+      <span class="badge-exam">📐 PSAT Matematika Kelas 5</span>
+    </div>
+    <div class="form-group">
+      <label for="inputUsername">👤 Nama Siswa</label>
+      <div class="input-wrap">
+        <span class="input-icon">✏️</span>
+        <input type="text" id="inputUsername" placeholder="Ketik nama kamu..." autocomplete="off">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="inputPassword">🔒 Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔑</span>
+        <input type="password" id="inputPassword" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+    </div>
+    <button class="btn-login" onclick="doLogin()">🚀 Masuk Ujian</button>
+    <div class="login-error" id="loginError">❌ Password salah! Coba lagi ya.</div>
+    <div class="dev-credit">Dikembangkan oleh: <strong>Fajar Jauhari Shefryanto, S.Pd</strong></div>
+  </div>
+</div>
+
+<!-- =============================================
+     INSTRUCTION PAGE
+     ============================================= -->
+<div id="instrPage" class="page">
+  <div class="page-header">
+    <img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo" class="page-header-logo" onerror="this.style.display='none'">
+    <div class="page-header-text">
+      <div class="school-name">SDN PLOSOBUDEN</div>
+      <div class="exam-name">PSAT Matematika Kelas 5 · TP 2025/2026</div>
+    </div>
+    <div id="clockInstr" class="clock-chip">⏰ 00:00:00</div>
+    <button class="dark-toggle" onclick="toggleDark()">🌙 Dark</button>
+  </div>
+  <div class="instr-card">
+    <div class="instr-title">📋 Petunjuk Pengerjaan Soal</div>
+    <div class="instr-sub">Halo, <strong id="instrName">Siswa</strong>! Baca petunjuk di bawah sebelum memulai ujian.</div>
+    <ul class="instr-list">
+      <li><span class="instr-icon">📝</span><span>Jumlah soal: <strong>40 soal pilihan ganda</strong> dengan 4 pilihan jawaban (A, B, C, D).</span></li>
+      <li><span class="instr-icon">⏱️</span><span>Waktu ujian: <strong>90 menit</strong>. Timer dimulai saat kamu klik tombol Mulai Ujian.</span></li>
+      <li><span class="instr-icon">🖱️</span><span>Klik jawaban yang kamu pilih, lalu klik <strong>Soal Berikutnya</strong> untuk lanjut.</span></li>
+      <li><span class="instr-icon">❓</span><span>Klik tombol <strong>Ragu-Ragu</strong> jika kamu belum yakin dengan jawabanmu.</span></li>
+      <li><span class="instr-icon">🔢</span><span>Gunakan tombol nomor soal di panel kanan untuk berpindah soal dengan cepat.</span></li>
+      <li><span class="instr-icon">💾</span><span>Jawabanmu tersimpan otomatis. Jangan refresh halaman!</span></li>
+      <li><span class="instr-icon">✅</span><span>Klik <strong>Selesai Ujian</strong> setelah semua soal dijawab.</span></li>
+      <li><span class="instr-icon">📊</span><span>Hasil, nilai, dan pembahasan akan ditampilkan setelah ujian selesai.</span></li>
+    </ul>
+    <div class="legend-wrap">
+      <div class="legend-item"><div class="legend-dot" style="background:#E3E8F0;border:2px solid #ccc"></div> Belum Dijawab</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1565C0"></div> Sudah Dijawab</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#FF6F00"></div> Ragu-Ragu</div>
+    </div>
+    <button class="btn-start" onclick="startExam()">🚀 Mulai Ujian Sekarang!</button>
+  </div>
+</div>
+
+<!-- =============================================
+     EXAM PAGE
+     ============================================= -->
+<div id="examPage" class="page">
+  <!-- Sticky Header -->
+  <div class="exam-header">
+    <div class="exam-header-inner">
+      <div class="exam-school-info">
+        <img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo" class="exam-logo" onerror="this.style.display='none'">
+        <div class="exam-school-text">
+          <div class="name">SDN PLOSOBUDEN</div>
+          <div class="sub" id="examStudentName">Siswa</div>
+        </div>
+      </div>
+      <div class="timer-wrap" id="timerDisplay">⏱️ 90:00</div>
+      <div class="header-actions">
+        <button class="btn-icon" title="Dark Mode" onclick="toggleDark()">🌙</button>
+        <button class="btn-icon" title="Fullscreen" onclick="toggleFullscreen()">⛶</button>
+        <button class="btn-icon" title="Sound" id="soundBtn" onclick="toggleSound()">🔊</button>
+      </div>
+    </div>
+  </div>
+  <!-- Progress Bar -->
+  <div class="progress-section">
+    <div class="progress-inner">
+      <div class="progress-info">
+        <span id="progressText">Soal 1 dari 40</span>
+        <span id="answeredCount">0 dijawab</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+  </div>
+  <!-- Motivasi -->
+  <div class="motivation-bar" id="motivationBar">💡 Kerjakan dengan tenang dan teliti!</div>
+  <!-- Body -->
+  <div class="exam-body">
+    <!-- Question -->
+    <div class="question-panel">
+      <div class="question-card" id="questionCard">
+        <div class="question-meta">
+          <span class="q-number" id="qNumber">Soal 1</span>
+          <span class="q-badge" id="qLevel">LOTS</span>
+          <span class="q-topic" id="qTopic">Topik</span>
+        </div>
+        <div class="question-text" id="qText">Pertanyaan...</div>
+        <div id="qImageWrap"></div>
+        <ul class="options-list" id="optionsList"></ul>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="prevQuestion()">◀ Sebelumnya</button>
+        <button class="btn-nav doubt" id="doubtBtn" onclick="toggleDoubt()">⚑ Ragu-Ragu</button>
+        <button class="btn-nav primary" onclick="nextQuestion()">Berikutnya ▶</button>
+        <button class="btn-nav finish" onclick="showConfirmModal()">🏁 Selesai Ujian</button>
+      </div>
+    </div>
+    <!-- Nav Panel -->
+    <div class="nav-panel">
+      <div class="nav-panel-card">
+        <div class="clock-display" id="clockExam">00:00:00</div>
+        <div class="nav-panel-title">Navigasi Soal</div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="nav-legend">
+          <div class="legend-item" style="margin-bottom:5px"><div class="legend-dot" style="width:14px;height:14px;border-radius:4px;background:#E3E8F0;border:2px solid #ccc;display:inline-block"></div> <span style="font-size:11px;font-weight:600;margin-left:5px">Belum</span></div>
+          <div class="legend-item" style="margin-bottom:5px"><div class="legend-dot" style="width:14px;height:14px;border-radius:4px;background:#1565C0;display:inline-block"></div> <span style="font-size:11px;font-weight:600;margin-left:5px">Dijawab</span></div>
+          <div class="legend-item"><div class="legend-dot" style="width:14px;height:14px;border-radius:4px;background:#FF6F00;display:inline-block"></div> <span style="font-size:11px;font-weight:600;margin-left:5px">Ragu-ragu</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================
+     RESULT PAGE
+     ============================================= -->
+<div id="resultPage" class="page">
+  <div class="page-header">
+    <img src="https://i.ibb.co.com/0xHft3q/Desain-tanpa-judul-20260501-181058-0000.png" alt="Logo" class="page-header-logo" onerror="this.style.display='none'">
+    <div class="page-header-text">
+      <div class="school-name">SDN PLOSOBUDEN</div>
+      <div class="exam-name">Hasil PSAT Matematika Kelas 5</div>
+    </div>
+    <button class="dark-toggle" onclick="toggleDark()">🌙</button>
+  </div>
+  <div class="result-card" id="resultCard">
+    <div class="result-header">
+      <div class="result-score-circle">
+        <div class="score-num" id="scoreNum">0</div>
+        <div class="score-label">NILAI</div>
+      </div>
+      <div style="font-size:18px;font-weight:800;color:var(--text)" id="resultStudentName">Siswa</div>
+      <div><span class="badge-predikat" id="predikatBadge">Baik</span></div>
+    </div>
+    <div class="result-stats">
+      <div class="stat-box"><div class="stat-num" id="statBenar" style="color:#2E7D32">0</div><div class="stat-label">✅ Benar</div></div>
+      <div class="stat-box"><div class="stat-num" id="statSalah" style="color:#C62828">0</div><div class="stat-label">❌ Salah</div></div>
+      <div class="stat-box"><div class="stat-num" id="statPersen" style="color:var(--primary)">0%</div><div class="stat-label">📊 Persentase</div></div>
+    </div>
+    <div class="motivation-result" id="motivResult">Semangat terus belajar! 🌟</div>
+    <div class="chart-bar">
+      <div class="chart-label">Jawaban Benar</div>
+      <div class="bar-wrap"><div class="bar-fill" id="barBenar" style="width:0%;background:#2E7D32"></div></div>
+    </div>
+    <div class="chart-bar" style="margin-top:8px">
+      <div class="chart-label">Jawaban Salah</div>
+      <div class="bar-wrap"><div class="bar-fill" id="barSalah" style="width:0%;background:#C62828"></div></div>
+    </div>
+    <div class="result-btns" style="margin-top:20px">
+      <button class="btn-result print" onclick="window.print()">🖨️ Cetak Hasil</button>
+      <button class="btn-result review" onclick="toggleReview()">📖 Lihat Pembahasan</button>
+    </div>
+    <div class="review-section" id="reviewSection" style="display:none"></div>
+  </div>
+</div>
+
+<!-- =============================================
+     JAVASCRIPT
+     ============================================= -->
+<script>
+/* =============================================
+   DATA SOAL (40 soal berdasarkan kisi-kisi)
+   ============================================= */
+const ALL_QUESTIONS = [
+  // ===== SUDUT (Soal 1-7) =====
+  {
+    topic: "Sudut",
+    level: "LOTS",
+    text: "Satuan yang digunakan untuk mengukur besar sudut adalah ...",
+    options: ["Meter (m)", "Derajat (°)", "Kilogram (kg)", "Sentimeter (cm)"],
+    answer: 1,
+    explanation: "Satuan besar sudut adalah derajat (°). Contoh: sudut siku-siku = 90°.",
+    image: null
+  },
+  {
+    topic: "Sudut",
+    level: "MOTS",
+    text: "Perhatikan bangun trapesium di bawah ini! Jika sudut A = 70° dan sudut B = 110°, maka besar sudut C adalah ... (ingat, jumlah sudut dalam trapesium = 360°, sudut D = 110°)",
+    options: ["70°", "90°", "110°", "80°"],
+    answer: 0,
+    explanation: "Jumlah sudut trapesium = 360°. 70°+110°+C+110° = 360°, maka C = 360°-290° = 70°.",
+    image: "trapesium"
+  },
+  {
+    topic: "Sudut",
+    level: "MOTS",
+    text: "Perhatikan gambar jam di bawah ini! Sebuah jam menunjukkan pukul 03.00. Besar sudut yang dibentuk oleh jarum pendek dan jarum panjang adalah ...",
+    options: ["60°", "90°", "120°", "180°"],
+    answer: 1,
+    explanation: "Pada pukul 03.00, jarum panjang menunjuk angka 12 dan jarum pendek menunjuk angka 3. Setiap jam membentuk sudut 30°, jadi 3 × 30° = 90° (sudut siku-siku).",
+    image: "jam"
+  },
+  {
+    topic: "Sudut",
+    level: "LOTS",
+    text: "Sudut yang besarnya tepat 90° disebut sudut ...",
+    options: ["Lancip", "Siku-siku", "Tumpul", "Lurus"],
+    answer: 1,
+    explanation: "Sudut siku-siku besarnya tepat 90°. Sudut lancip < 90°, sudut tumpul antara 90°-180°.",
+    image: null
+  },
+  {
+    topic: "Sudut",
+    level: "MOTS",
+    text: "Perhatikan gambar di bawah! Dua garis berpotongan membentuk 4 sudut. Jika sudut A = 55°, pasangan sudut yang sama besarnya dengan sudut A adalah sudut ...",
+    options: ["B (55°)", "C (55°)", "B dan C", "D (55°)"],
+    answer: 1,
+    explanation: "Dua garis berpotongan membentuk sudut bertolak belakang yang sama besar. Sudut A bertolak belakang dengan sudut C, maka besar sudut C = sudut A = 55°.",
+    image: "garis_berpotongan"
+  },
+  {
+    topic: "Sudut",
+    level: "MOTS",
+    text: "Perhatikan gambar segitiga ABC! Sudut A = 45°, sudut B = 90°. Pernyataan yang BENAR tentang segitiga tersebut adalah ...",
+    options: [
+      "Segitiga ini adalah segitiga lancip karena semua sudutnya kurang dari 90°",
+      "Segitiga ini adalah segitiga siku-siku karena memiliki satu sudut 90°",
+      "Segitiga ini adalah segitiga tumpul karena sudut C lebih dari 90°",
+      "Sudut C = 55°"
+    ],
+    answer: 1,
+    explanation: "Karena sudut B = 90°, maka segitiga ABC adalah segitiga siku-siku. Sudut C = 180°-45°-90° = 45°.",
+    image: null
+  },
+  {
+    topic: "Sudut",
+    level: "HOTS",
+    text: "Pak Budi membuat jendela berbentuk jajar genjang. Salah satu sudutnya adalah 65°. Dini berkata: 'Sudut yang berhadapan sama besar, dan sudut yang berdekatan berjumlah 180°.' Apakah pernyataan Dini benar? Berapa besar keempat sudut jendela itu?",
+    options: [
+      "Benar; sudut-sudutnya: 65°, 115°, 65°, 115°",
+      "Benar; sudut-sudutnya: 65°, 65°, 65°, 65°",
+      "Salah; sudut-sudutnya: 65°, 90°, 65°, 90°",
+      "Salah; sudut-sudutnya: 65°, 65°, 115°, 95°"
+    ],
+    answer: 0,
+    explanation: "Pada jajar genjang, sudut berhadapan sama besar dan sudut berdekatan berjumlah 180°. Jadi: 65°, 115°, 65°, 115°. Pernyataan Dini benar.",
+    image: null
+  },
+
+  // ===== BANGUN DATAR - CIRI-CIRI (Soal 8-15) =====
+  {
+    topic: "Bangun Datar",
+    level: "MOTS",
+    text: "Perhatikan pernyataan berikut!\n1. Memiliki 2 pasang sisi yang sama panjang\n2. Kedua diagonalnya saling berpotongan tegak lurus\n3. Memiliki 1 sumbu simetri\n4. Keempat sisinya sama panjang\nCiri-ciri layang-layang yang TEPAT adalah ...",
+    options: [
+      "1, 2, dan 3",
+      "2, 3, dan 4",
+      "1 dan 4",
+      "1, 2, 3, dan 4"
+    ],
+    answer: 0,
+    explanation: "Layang-layang: memiliki 2 pasang sisi sama panjang (bukan 4), diagonalnya saling tegak lurus, dan memiliki 1 sumbu simetri. Keempat sisi sama panjang adalah ciri belah ketupat.",
+    image: null
+  },
+  {
+    topic: "Bangun Datar",
+    level: "HOTS",
+    text: "Perhatikan tabel perbandingan di bawah ini!\n\nJajargenjang: Sisi berhadapan sejajar dan sama panjang ✓, Sudut berhadapan sama besar ✓, Diagonal saling membagi dua sama panjang ✓, Semua sisi sama panjang ✗\n\nBelah Ketupat: Semua sisi sama panjang ✓, Diagonal saling tegak lurus ✓, Sudut berhadapan sama besar ✓\n\nPernyataan yang BENAR adalah ...",
+    options: [
+      "Jajargenjang dan belah ketupat sama persis",
+      "Belah ketupat adalah jajargenjang khusus karena semua sisinya sama panjang",
+      "Jajargenjang memiliki diagonal saling tegak lurus seperti belah ketupat",
+      "Belah ketupat tidak memiliki sudut berhadapan sama besar"
+    ],
+    answer: 1,
+    explanation: "Belah ketupat adalah jajargenjang khusus: memiliki semua sifat jajargenjang DITAMBAH semua sisinya sama panjang dan diagonalnya tegak lurus.",
+    image: null
+  },
+  {
+    topic: "Bangun Datar",
+    level: "MOTS",
+    text: "Dalam segitiga ABC, diketahui ∠A + ∠B + ∠C = 180°. Jika ∠A = 60° dan ∠B = 80°, maka besar ∠C adalah ...",
+    options: ["30°", "40°", "50°", "60°"],
+    answer: 1,
+    explanation: "∠C = 180° - 60° - 80° = 40°. Jumlah sudut dalam segitiga selalu 180°.",
+    image: "segitiga"
+  },
+  {
+    topic: "Bangun Datar",
+    level: "MOTS",
+    text: "Tiga besar sudut berikut yang dapat membentuk segitiga adalah ...",
+    options: [
+      "90°, 100°, 30°",
+      "60°, 60°, 60°",
+      "80°, 80°, 80°",
+      "45°, 45°, 100°"
+    ],
+    answer: 1,
+    explanation: "Tiga sudut membentuk segitiga jika jumlahnya 180°. 60°+60°+60° = 180° ✓. Pilihan lain: 220°, 240°, 190° — semua lebih dari 180°.",
+    image: null
+  },
+  {
+    topic: "Bangun Datar",
+    level: "MOTS",
+    text: "Sebuah segitiga memiliki sisi-sisi dengan panjang 5 cm, 5 cm, dan 7 cm. Segitiga ini termasuk jenis ...",
+    options: ["Segitiga sama sisi", "Segitiga sama kaki", "Segitiga sembarang", "Segitiga siku-siku"],
+    answer: 1,
+    explanation: "Segitiga sama kaki memiliki dua sisi yang sama panjang (5 cm = 5 cm) dan satu sisi berbeda (7 cm).",
+    image: null
+  },
+  {
+    topic: "Bangun Datar",
+    level: "HOTS",
+    text: "Perhatikan ciri-ciri berikut!\nA. Keempat sisinya sama panjang\nB. Keempat sudutnya sama besar (90°)\nC. Diagonalnya saling tegak lurus\nD. Diagonalnya saling membagi dua sama panjang\n\nCiri yang DIMILIKI BELAH KETUPAT tapi TIDAK dimiliki persegi adalah ...",
+    options: [
+      "A dan B",
+      "C saja",
+      "B dan D",
+      "A, C, dan D"
+    ],
+    answer: 1,
+    explanation: "Belah ketupat diagonalnya saling tegak lurus (C), namun sudutnya tidak harus 90°. Persegi memiliki semua ciri A, B, C, D. Satu-satunya ciri belah ketupat yang bukan ciri persegi adalah: sudut tidak harus 90°. Dari pilihan yang ada, C (diagonal tegak lurus) dimiliki keduanya, tapi BELAH KETUPAT tidak punya B (sudut 90°). Jadi ciri belah ketupat yang tidak ada di persegi = tidak harus sudut 90°.",
+    image: null
+  },
+
+  // ===== DATA (Soal 14-21) =====
+  {
+    topic: "Data",
+    level: "MOTS",
+    text: "Data nilai ulangan 10 siswa: 70, 80, 90, 70, 80, 90, 70, 80, 90, 70. Jika data tersebut dibuat tabel frekuensi, berapa banyak siswa yang mendapat nilai 80?",
+    options: ["2 siswa", "3 siswa", "4 siswa", "5 siswa"],
+    answer: 1,
+    explanation: "Dari data: nilai 70 muncul 4×, nilai 80 muncul 3×, nilai 90 muncul 3×. Jadi siswa dengan nilai 80 ada 3 orang.",
+    image: null
+  },
+  {
+    topic: "Data",
+    level: "MOTS",
+    text: "Perhatikan piktogram di bawah ini!\n🍎 = 5 buah\nApel:   🍎🍎🍎 = ...\nJeruk:  🍎🍎🍎🍎 = ...\nMangga: 🍎🍎 = ...\n\nBuah yang paling banyak adalah ...",
+    options: ["Apel (15 buah)", "Jeruk (20 buah)", "Mangga (10 buah)", "Semua sama"],
+    answer: 1,
+    explanation: "Apel = 3×5 = 15 buah. Jeruk = 4×5 = 20 buah. Mangga = 2×5 = 10 buah. Jeruk paling banyak.",
+    image: "piktogram"
+  },
+  {
+    topic: "Data",
+    level: "MOTS",
+    text: "Perhatikan diagram batang vertikal data kegiatan ekstrakurikuler di bawah ini!\nSepak Bola: 25 siswa\nRenang: 15 siswa\nPramuka: 30 siswa\nTari: 20 siswa\n\nEkstrakurikuler yang paling banyak diminati adalah ...",
+    options: ["Sepak Bola", "Renang", "Pramuka", "Tari"],
+    answer: 2,
+    explanation: "Dari diagram batang, Pramuka memiliki batang tertinggi dengan 30 siswa, sehingga paling diminati.",
+    image: "diagram_batang_v"
+  },
+  {
+    topic: "Data",
+    level: "MOTS",
+    text: "Perhatikan diagram batang horizontal di samping!\nKelas 5A: ████████ (32 siswa)\nKelas 5B: ██████ (28 siswa)\nKelas 5C: ████████████ (35 siswa)\nKelas 5D: ███████ (30 siswa)\n\nTotal seluruh siswa kelas 5 adalah ...",
+    options: ["115 siswa", "120 siswa", "125 siswa", "130 siswa"],
+    answer: 2,
+    explanation: "Total = 32 + 28 + 35 + 30 = 125 siswa.",
+    image: null
+  },
+  {
+    topic: "Data",
+    level: "MOTS",
+    text: "Data penjualan es krim per hari dalam seminggu: Sen=40, Sel=35, Rab=50, Kam=45, Jum=60, Sab=80, Min=75. Berdasarkan data tersebut, selisih penjualan tertinggi dan terendah adalah ...",
+    options: ["40 es krim", "45 es krim", "50 es krim", "35 es krim"],
+    answer: 1,
+    explanation: "Tertinggi = Sabtu (80), terendah = Selasa (35). Selisih = 80 - 35 = 45 es krim.",
+    image: null
+  },
+  {
+    topic: "Data",
+    level: "HOTS",
+    text: "Perhatikan piktogram nilai ulangan matematika kelas 5!\n⭐ = 4 siswa\nNilai 100: ⭐⭐⭐ = 12 siswa\nNilai 80: ⭐⭐⭐⭐ = 16 siswa\nNilai 60: ⭐⭐ = 8 siswa\nNilai 40: ⭐ = 4 siswa\n\nPernyataan yang BENAR adalah ...",
+    options: [
+      "Lebih banyak siswa dapat nilai 60 daripada nilai 80",
+      "Jumlah siswa nilai 100 dan 60 sama dengan jumlah siswa nilai 80",
+      "Jumlah seluruh siswa = 40, siswa dengan nilai di atas 60 ada 28 siswa",
+      "Nilai 40 diperoleh paling banyak siswa"
+    ],
+    answer: 2,
+    explanation: "Total siswa = 12+16+8+4 = 40 siswa. Nilai di atas 60 (yaitu 80 dan 100) = 16+12 = 28 siswa. Pernyataan C benar.",
+    image: null
+  },
+
+  // ===== BILANGAN CACAH (Soal 20-29) =====
+  {
+    topic: "Bilangan Cacah",
+    level: "LOTS",
+    text: "Bilangan 457.362 jika diuraikan berdasarkan nilai tempatnya menjadi ...",
+    options: [
+      "400.000 + 50.000 + 7.000 + 300 + 60 + 2",
+      "400.000 + 57.000 + 300 + 62",
+      "40.000 + 57.000 + 362",
+      "457.000 + 362"
+    ],
+    answer: 0,
+    explanation: "457.362 = 400.000 (ratus ribu) + 50.000 (puluh ribu) + 7.000 (ribu) + 300 (ratus) + 60 (puluh) + 2 (satuan).",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "MOTS",
+    text: "Pak Hendra memiliki tabungan Rp 350.000, kemudian mendapat bonus Rp 125.000, dan membayar tagihan Rp 78.000. Urutan bilangan berikut dari yang TERKECIL adalah ...\n235.000 || 297.000 || 350.000 || 397.000",
+    options: [
+      "235.000, 297.000, 350.000, 397.000",
+      "397.000, 350.000, 297.000, 235.000",
+      "297.000, 235.000, 350.000, 397.000",
+      "235.000, 350.000, 297.000, 397.000"
+    ],
+    answer: 0,
+    explanation: "Mengurutkan dari terkecil: 235.000 < 297.000 < 350.000 < 397.000.",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "MOTS",
+    text: "Urutan pecahan berikut dari yang TERKECIL ke TERBESAR: 1/2, 1/4, 3/4, 1/3 adalah ...",
+    options: [
+      "1/4, 1/3, 1/2, 3/4",
+      "1/2, 1/4, 1/3, 3/4",
+      "3/4, 1/2, 1/3, 1/4",
+      "1/4, 1/2, 1/3, 3/4"
+    ],
+    answer: 0,
+    explanation: "Ubah ke desimal: 1/4=0.25, 1/3≈0.33, 1/2=0.5, 3/4=0.75. Urutan terkecil: 1/4, 1/3, 1/2, 3/4.",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "MOTS",
+    text: "Nilai yang tepat untuk mengisi titik-titik berikut agar benar:\n568.000 = 500.000 + .... + 8.000",
+    options: ["50.000", "60.000", "6.000", "600.000"],
+    answer: 1,
+    explanation: "568.000 = 500.000 + 60.000 + 8.000. Jadi yang mengisi titik-titik adalah 60.000.",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "MOTS",
+    text: "Di perpustakaan sekolah terdapat 234.567 buku. Angka 4 pada bilangan tersebut memiliki nilai tempat ...",
+    options: ["Ribuan (4.000)", "Puluh ribuan (40.000)", "Ratus ribuan (400.000)", "Ratusan (400)"],
+    answer: 0,
+    explanation: "234.567: 2=ratus ribu, 3=puluh ribu, 4=ribu, 5=ratus, 6=puluh, 7=satuan. Jadi angka 4 nilainya 4.000.",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "HOTS",
+    text: "Sebuah stadion dapat menampung 87.500 penonton. Pada pertandingan final, kursi terisi 79.348 penonton. Jika dibulatkan ke ribuan terdekat, kira-kira berapa kursi yang kosong?",
+    options: ["Kira-kira 8.000 kursi", "Kira-kira 9.000 kursi", "Kira-kira 7.000 kursi", "Kira-kira 10.000 kursi"],
+    answer: 0,
+    explanation: "Kursi kosong = 87.500 - 79.348 = 8.152. Dibulatkan ke ribuan terdekat = 8.000 kursi.",
+    image: null
+  },
+
+  // ===== SOAL TAMBAHAN CAMPURAN =====
+  {
+    topic: "Sudut",
+    level: "LOTS",
+    text: "Sudut yang besarnya antara 90° sampai 180° disebut sudut ...",
+    options: ["Lancip", "Siku-siku", "Tumpul", "Lurus"],
+    answer: 2,
+    explanation: "Sudut tumpul besarnya antara 90° dan 180°. Sudut lancip < 90°, siku-siku = 90°, lurus = 180°.",
+    image: null
+  },
+  {
+    topic: "Sudut",
+    level: "MOTS",
+    text: "Perhatikan gambar jam di bawah! Jam menunjukkan pukul 06.00. Besar sudut yang dibentuk jarum pendek dan jarum panjang adalah ...",
+    options: ["90°", "120°", "150°", "180°"],
+    answer: 3,
+    explanation: "Pada pukul 06.00, jarum panjang menunjuk angka 12 dan jarum pendek menunjuk angka 6. Keduanya membentuk sudut 180° (garis lurus).",
+    image: "jam2"
+  },
+  {
+    topic: "Bangun Datar",
+    level: "LOTS",
+    text: "Berapa jumlah sudut dalam bangun datar segitiga?",
+    options: ["180°", "360°", "270°", "90°"],
+    answer: 0,
+    explanation: "Jumlah semua sudut dalam segitiga selalu = 180°.",
+    image: null
+  },
+  {
+    topic: "Bangun Datar",
+    level: "MOTS",
+    text: "Sebuah persegi panjang memiliki panjang 12 cm dan lebar 8 cm. Berapakah kelilingnya?",
+    options: ["20 cm", "40 cm", "96 cm", "48 cm"],
+    answer: 1,
+    explanation: "Keliling persegi panjang = 2×(p+l) = 2×(12+8) = 2×20 = 40 cm.",
+    image: null
+  },
+  {
+    topic: "Data",
+    level: "LOTS",
+    text: "Data berat badan 5 siswa (kg): 32, 35, 28, 40, 35. Nilai yang paling sering muncul (modus) adalah ...",
+    options: ["28 kg", "32 kg", "35 kg", "40 kg"],
+    answer: 2,
+    explanation: "Nilai 35 muncul 2 kali, nilai lain muncul 1 kali. Jadi modus = 35 kg.",
+    image: null
+  },
+  {
+    topic: "Data",
+    level: "HOTS",
+    text: "Grafik batang menunjukkan penjualan buku per bulan: Jan=120, Feb=95, Mar=150, Apr=135. Jika target penjualan per bulan adalah 130 buku, pada bulan manakah target TIDAK tercapai?",
+    options: [
+      "Januari dan Februari",
+      "Februari saja",
+      "Januari dan April",
+      "Semua bulan tercapai"
+    ],
+    answer: 0,
+    explanation: "Target 130 buku. Jan=120 (tidak tercapai), Feb=95 (tidak tercapai), Mar=150 (tercapai), Apr=135 (tercapai). Jadi Januari dan Februari tidak mencapai target.",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "LOTS",
+    text: "Hasil dari 48.000 ÷ 8 adalah ...",
+    options: ["5.000", "6.000", "7.000", "8.000"],
+    answer: 1,
+    explanation: "48.000 ÷ 8 = 6.000. (48 ÷ 8 = 6, kemudian tambahkan tiga nol.)",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "MOTS",
+    text: "Bu Sari membeli 3 karung beras masing-masing 25 kg seharga Rp 325.000 per karung. Uang yang harus dibayar Bu Sari adalah ...",
+    options: ["Rp 875.000", "Rp 975.000", "Rp 800.000", "Rp 1.000.000"],
+    answer: 1,
+    explanation: "3 karung × Rp 325.000 = Rp 975.000.",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "HOTS",
+    text: "Sekolah SDN Plosobuden memiliki 6 kelas. Setiap kelas memiliki rata-rata 32 siswa. Jika sekolah ingin membeli buku paket matematika untuk semua siswa ditambah cadangan 15%, berapa buku yang harus dibeli?",
+    options: ["192 buku", "220 buku", "221 buku", "230 buku"],
+    answer: 2,
+    explanation: "Total siswa = 6×32 = 192. Cadangan 15% = 192×0,15 = 28,8 ≈ 29 buku. Total = 192+29 = 221 buku.",
+    image: null
+  },
+  {
+    topic: "Bangun Datar",
+    level: "HOTS",
+    text: "Rian memiliki taman berbentuk persegi dengan sisi 15 m. Di tengah taman terdapat kolam ikan berbentuk lingkaran dengan diameter 6 m (π≈3,14). Luas taman yang bisa ditanami rumput adalah ...",
+    options: [
+      "Kira-kira 196,74 m²",
+      "Kira-kira 197 m²",
+      "Kira-kira 200 m²",
+      "Kira-kira 225 m²"
+    ],
+    answer: 0,
+    explanation: "Luas taman = 15²=225 m². Luas kolam = π×r²=3,14×9=28,26 m². Luas rumput = 225-28,26=196,74 m².",
+    image: null
+  },
+  {
+    topic: "Sudut",
+    level: "HOTS",
+    text: "Andi berdiri menghadap utara, kemudian berputar 90° searah jarum jam, lalu berputar 180° searah jarum jam lagi. Ke arah mana Andi menghadap sekarang?",
+    options: ["Utara", "Selatan", "Barat", "Timur"],
+    answer: 2,
+    explanation: "Mulai dari utara → putar 90° kanan = menghadap Timur → putar 180° kanan = menghadap Barat.",
+    image: null
+  },
+  {
+    topic: "Data",
+    level: "HOTS",
+    text: "Rata-rata nilai ulangan 4 siswa adalah 80. Jika nilai tiga siswa adalah 75, 85, dan 90, maka nilai siswa keempat adalah ...",
+    options: ["65", "70", "75", "80"],
+    answer: 1,
+    explanation: "Total nilai = 4×80 = 320. Nilai keempat = 320-(75+85+90) = 320-250 = 70.",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "MOTS",
+    text: "FPB dari 24 dan 36 adalah ...",
+    options: ["4", "6", "8", "12"],
+    answer: 3,
+    explanation: "Faktor 24: 1,2,3,4,6,8,12,24. Faktor 36: 1,2,3,4,6,9,12,18,36. FPB = 12 (faktor persekutuan terbesar).",
+    image: null
+  },
+  {
+    topic: "Bilangan Cacah",
+    level: "MOTS",
+    text: "KPK dari 4 dan 6 adalah ...",
+    options: ["8", "12", "18", "24"],
+    answer: 1,
+    explanation: "Kelipatan 4: 4,8,12,16,20,... Kelipatan 6: 6,12,18,24,... KPK = 12 (kelipatan persekutuan terkecil).",
+    image: null
+  }
+];
+
+/* =============================================
+   SVG ILLUSTRATIONS
+   ============================================= */
+const SVG_IMAGES = {
+  trapesium: `<svg class="svg-question" width="300" height="130" viewBox="0 0 300 130">
+    <polygon points="60,110 240,110 200,20 100,20" fill="#DBEAFE" stroke="#1565C0" stroke-width="2.5"/>
+    <text x="140" y="15" fill="#1565C0" font-size="13" text-anchor="middle" font-family="Nunito">Trapesium</text>
+    <text x="45" y="120" fill="#C62828" font-size="13" font-family="Nunito">A=70°</text>
+    <text x="230" y="120" fill="#C62828" font-size="13" font-family="Nunito">B=110°</text>
+    <text x="190" y="18" fill="#2E7D32" font-size="13" font-family="Nunito">C=?</text>
+    <text x="85" y="18" fill="#2E7D32" font-size="13" font-family="Nunito">D=110°</text>
+  </svg>`,
+  jam: `<svg class="svg-question" width="200" height="200" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="85" fill="#DBEAFE" stroke="#1565C0" stroke-width="3"/>
+    <circle cx="100" cy="100" r="6" fill="#1565C0"/>
+    <!-- jam marks -->
+    <line x1="100" y1="20" x2="100" y2="35" stroke="#1565C0" stroke-width="3"/>
+    <line x1="100" y1="165" x2="100" y2="180" stroke="#1565C0" stroke-width="2"/>
+    <line x1="20" y1="100" x2="35" y2="100" stroke="#1565C0" stroke-width="2"/>
+    <line x1="165" y1="100" x2="180" y2="100" stroke="#1565C0" stroke-width="2"/>
+    <!-- pukul 3 -->
+    <line x1="100" y1="100" x2="170" y2="100" stroke="#0D47A1" stroke-width="4" stroke-linecap="round"/>
+    <line x1="100" y1="100" x2="100" y2="30" stroke="#1565C0" stroke-width="3" stroke-linecap="round"/>
+    <text x="100" y="140" fill="#1565C0" font-size="13" text-anchor="middle" font-family="Nunito">03.00 = 90°</text>
+    <!-- angka -->
+    <text x="100" y="18" fill="#1565C0" font-size="12" text-anchor="middle" font-family="Nunito">12</text>
+    <text x="184" y="105" fill="#1565C0" font-size="12" text-anchor="middle" font-family="Nunito">3</text>
+    <text x="100" y="192" fill="#1565C0" font-size="12" text-anchor="middle" font-family="Nunito">6</text>
+    <text x="16" y="105" fill="#1565C0" font-size="12" text-anchor="middle" font-family="Nunito">9</text>
+  </svg>`,
+  jam2: `<svg class="svg-question" width="200" height="200" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="85" fill="#DBEAFE" stroke="#1565C0" stroke-width="3"/>
+    <circle cx="100" cy="100" r="6" fill="#1565C0"/>
+    <line x1="100" y1="20" x2="100" y2="35" stroke="#1565C0" stroke-width="3"/>
+    <line x1="100" y1="165" x2="100" y2="180" stroke="#1565C0" stroke-width="2"/>
+    <line x1="20" y1="100" x2="35" y2="100" stroke="#1565C0" stroke-width="2"/>
+    <line x1="165" y1="100" x2="180" y2="100" stroke="#1565C0" stroke-width="2"/>
+    <!-- pukul 6 -->
+    <line x1="100" y1="100" x2="100" y2="170" stroke="#0D47A1" stroke-width="4" stroke-linecap="round"/>
+    <line x1="100" y1="100" x2="100" y2="30" stroke="#1565C0" stroke-width="3" stroke-linecap="round"/>
+    <text x="100" y="155" fill="#C62828" font-size="12" text-anchor="middle" font-family="Nunito">06.00 = 180°</text>
+    <text x="100" y="18" fill="#1565C0" font-size="12" text-anchor="middle" font-family="Nunito">12</text>
+    <text x="184" y="105" fill="#1565C0" font-size="12" text-anchor="middle" font-family="Nunito">3</text>
+    <text x="100" y="192" fill="#1565C0" font-size="12" text-anchor="middle" font-family="Nunito">6</text>
+    <text x="16" y="105" fill="#1565C0" font-size="12" text-anchor="middle" font-family="Nunito">9</text>
+  </svg>`,
+  garis_berpotongan: `<svg class="svg-question" width="250" height="200" viewBox="0 0 250 200">
+    <line x1="30" y1="170" x2="220" y2="30" stroke="#1565C0" stroke-width="2.5"/>
+    <line x1="30" y1="30" x2="220" y2="170" stroke="#1565C0" stroke-width="2.5"/>
+    <circle cx="125" cy="100" r="4" fill="#C62828"/>
+    <text x="155" y="90" fill="#C62828" font-size="15" font-weight="bold" font-family="Nunito">A=55°</text>
+    <text x="90" y="55" fill="#2E7D32" font-size="15" font-weight="bold" font-family="Nunito">B</text>
+    <text x="60" y="95" fill="#FF6F00" font-size="15" font-weight="bold" font-family="Nunito">C=?</text>
+    <text x="90" y="145" fill="#9C27B0" font-size="15" font-weight="bold" font-family="Nunito">D</text>
+  </svg>`,
+  segitiga: `<svg class="svg-question" width="280" height="180" viewBox="0 0 280 180">
+    <polygon points="140,20 30,160 250,160" fill="#DBEAFE" stroke="#1565C0" stroke-width="2.5"/>
+    <text x="133" y="17" fill="#C62828" font-size="13" text-anchor="middle" font-family="Nunito">A=60°</text>
+    <text x="18" y="168" fill="#2E7D32" font-size="13" font-family="Nunito">B=80°</text>
+    <text x="234" y="168" fill="#FF6F00" font-size="13" font-family="Nunito">C=?</text>
+  </svg>`,
+  piktogram: `<svg class="svg-question" width="300" height="160" viewBox="0 0 300 160">
+    <rect x="10" y="5" width="280" height="150" rx="8" fill="#EFF8FF" stroke="#BBDEFB" stroke-width="1.5"/>
+    <text x="155" y="22" fill="#1565C0" font-size="12" text-anchor="middle" font-weight="bold" font-family="Nunito">🍎=5 buah</text>
+    <text x="55" y="50" fill="#333" font-size="12" text-anchor="middle" font-family="Nunito">Apel</text>
+    <text x="100" y="50" fill="red" font-size="16">🍎🍎🍎</text>
+    <text x="55" y="85" fill="#333" font-size="12" text-anchor="middle" font-family="Nunito">Jeruk</text>
+    <text x="100" y="85" fill="orange" font-size="16">🍎🍎🍎🍎</text>
+    <text x="55" y="120" fill="#333" font-size="12" text-anchor="middle" font-family="Nunito">Mangga</text>
+    <text x="100" y="120" fill="green" font-size="16">🍎🍎</text>
+  </svg>`,
+  diagram_batang_v: `<svg class="svg-question" width="300" height="180" viewBox="0 0 300 180">
+    <rect x="10" y="5" width="280" height="165" rx="8" fill="#EFF8FF" stroke="#BBDEFB" stroke-width="1.5"/>
+    <text x="155" y="22" fill="#1565C0" font-size="11" text-anchor="middle" font-weight="bold" font-family="Nunito">Diagram Batang - Ekstrakurikuler</text>
+    <!-- axes -->
+    <line x1="40" y1="30" x2="40" y2="145" stroke="#1565C0" stroke-width="1.5"/>
+    <line x1="40" y1="145" x2="280" y2="145" stroke="#1565C0" stroke-width="1.5"/>
+    <!-- bars -->
+    <rect x="55" y="70" width="35" height="75" fill="#1565C0" rx="3"/>
+    <rect x="105" y="100" width="35" height="45" fill="#42A5F5" rx="3"/>
+    <rect x="155" y="55" width="35" height="90" fill="#0D47A1" rx="3"/>
+    <rect x="205" y="85" width="35" height="60" fill="#1E88E5" rx="3"/>
+    <!-- labels -->
+    <text x="72" y="158" fill="#333" font-size="9" text-anchor="middle" font-family="Nunito">Sepak Bola</text>
+    <text x="72" y="167" fill="#333" font-size="9" text-anchor="middle" font-family="Nunito">25</text>
+    <text x="122" y="158" fill="#333" font-size="9" text-anchor="middle" font-family="Nunito">Renang</text>
+    <text x="122" y="167" fill="#333" font-size="9" text-anchor="middle" font-family="Nunito">15</text>
+    <text x="172" y="158" fill="#333" font-size="9" text-anchor="middle" font-family="Nunito">Pramuka</text>
+    <text x="172" y="167" fill="#333" font-size="9" text-anchor="middle" font-family="Nunito">30</text>
+    <text x="222" y="158" fill="#333" font-size="9" text-anchor="middle" font-family="Nunito">Tari</text>
+    <text x="222" y="167" fill="#333" font-size="9" text-anchor="middle" font-family="Nunito">20</text>
+  </svg>`
+};
+
+/* =============================================
+   APP STATE
+   ============================================= */
+let studentName = '';
+let questions = [];       // randomized questions
+let answers = [];         // user answers (index of chosen option, or -1)
+let doubts = [];          // boolean array
+let currentQ = 0;
+let timerInterval = null;
+let clockInterval = null;
+let timeLeft = 90 * 60;   // 90 minutes in seconds
+let examStarted = false;
+let soundEnabled = true;
+let darkMode = false;
+let optionMap = [];       // option permutations per question
+
+const MOTIVATIONS = [
+  "💡 Kerjakan dengan tenang dan teliti!",
+  "🌟 Percaya diri! Kamu pasti bisa!",
+  "📚 Baca soalnya baik-baik ya!",
+  "🚀 Semangat! Kamu sudah hampir selesai!",
+  "🎯 Fokus dan konsentrasi!",
+  "🌈 Setiap soal adalah peluang untuk bersinar!",
+  "🏆 Juara dimulai dari usaha keras!",
+  "💪 Tetap semangat, kamu pasti bisa!"
+];
+
+const RESULT_MOTIVATIONS = {
+  sangat_baik: ["🏆 Luar biasa! Kamu bintang matematika sejati! Pertahankan prestasimu!", "🌟 Nilai sempurna! Kamu membanggakan sekolah!", "🎉 Fantastis! Kamu menguasai materi dengan sangat baik!"],
+  baik: ["👍 Bagus sekali! Terus belajar untuk menjadi lebih hebat!", "📚 Hasil yang baik! Sedikit lagi kamu bisa sangat baik!", "💪 Kerja keras terbayar! Pertahankan dan tingkatkan!"],
+  cukup: ["😊 Cukup baik! Perlu sedikit lebih giat belajar.", "📖 Jangan menyerah! Ulangi materi yang kurang dipahami.", "🌱 Terus berkembang! Belajar dari kesalahan ya!"],
+  kurang: ["💖 Jangan sedih! Ini adalah kesempatan belajar!", "🌈 Setiap orang bisa jadi hebat dengan terus belajar!", "📝 Coba pelajari lagi materinya ya, kamu pasti bisa!"]
+};
+
+/* =============================================
+   AUDIO (Web Audio API - simple beeps)
+   ============================================= */
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function playBeep(freq=440, dur=0.08, vol=0.15) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = freq;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.start(ctx.currentTime); osc.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+function playSelect() { playBeep(660, 0.07); }
+function playNav() { playBeep(520, 0.06); }
+function playFinish() { playBeep(880, 0.1); setTimeout(()=>playBeep(1100,0.1),150); }
+
+/* =============================================
+   UTILITY
+   ============================================= */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function formatTime(sec) {
+  const m = Math.floor(sec/60).toString().padStart(2,'0');
+  const s = (sec%60).toString().padStart(2,'0');
+  return `${m}:${s}`;
+}
+function realClock() {
+  const now = new Date();
+  return now.toLocaleTimeString('id-ID');
+}
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function toggleDark() {
+  darkMode = !darkMode;
+  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : '');
+}
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+}
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen();
+}
+
+/* =============================================
+   LOGIN
+   ============================================= */
+function doLogin() {
+  const user = document.getElementById('inputUsername').value.trim();
+  const pass = document.getElementById('inputPassword').value;
+  const err = document.getElementById('loginError');
+  if (!user) { err.textContent = '⚠️ Nama siswa tidak boleh kosong!'; err.classList.add('show'); return; }
+  if (pass !== '123') {
+    err.textContent = '❌ Password salah! Password yang benar adalah 123.';
+    err.classList.add('show');
+    document.getElementById('inputPassword').value = '';
+    return;
+  }
+  err.classList.remove('show');
+  studentName = user;
+  document.getElementById('instrName').textContent = studentName;
+  showPage('instrPage');
+  startClock();
+}
+
+/* =============================================
+   CLOCK
+   ============================================= */
+function startClock() {
+  clockInterval = setInterval(() => {
+    const t = realClock();
+    ['clockInstr','clockExam'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = '⏰ ' + t;
+    });
+  }, 1000);
+}
+
+/* =============================================
+   START EXAM
+   ============================================= */
+function startExam() {
+  // Randomize question order
+  questions = shuffle(ALL_QUESTIONS);
+  answers = new Array(questions.length).fill(-1);
+  doubts = new Array(questions.length).fill(false);
+  optionMap = questions.map(q => shuffle([0,1,2,3]));
+
+  document.getElementById('examStudentName').textContent = studentName;
+  showPage('examPage');
+  renderNavGrid();
+  renderQuestion(0);
+  startTimer();
+  examStarted = true;
+  updateMotivation();
+  setInterval(updateMotivation, 30000);
+}
+
+/* =============================================
+   TIMER
+   ============================================= */
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const display = document.getElementById('timerDisplay');
+    display.textContent = `⏱️ ${formatTime(timeLeft)}`;
+    if (timeLeft <= 600) display.classList.add('warning');
+    if (timeLeft <= 0) { clearInterval(timerInterval); finishExam(); }
+  }, 1000);
+}
+
+/* =============================================
+   RENDER QUESTION
+   ============================================= */
+function renderQuestion(idx) {
+  currentQ = idx;
+  const q = questions[idx];
+  document.getElementById('qNumber').textContent = `Soal ${idx+1}`;
+  const lvl = document.getElementById('qLevel');
+  lvl.textContent = q.level;
+  lvl.className = 'q-badge ' + q.level.toLowerCase();
+  document.getElementById('qTopic').textContent = q.topic;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('progressText').textContent = `Soal ${idx+1} dari ${questions.length}`;
+
+  // Image
+  const imgWrap = document.getElementById('qImageWrap');
+  imgWrap.innerHTML = '';
+  if (q.image && SVG_IMAGES[q.image]) imgWrap.innerHTML = SVG_IMAGES[q.image];
+
+  // Render options with permutation
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  const perm = optionMap[idx];
+  perm.forEach((origIdx, i) => {
+    const li = document.createElement('li');
+    li.className = 'option-item' + (answers[idx] === origIdx ? ' selected' : '');
+    li.onclick = () => selectAnswer(origIdx, li);
+    li.innerHTML = `<div class="option-letter">${letters[i]}</div><div class="option-text">${q.options[origIdx]}</div>`;
+    list.appendChild(li);
+  });
+
+  // Doubt button
+  document.getElementById('doubtBtn').classList.toggle('active', doubts[idx]);
+
+  // Update nav grid
+  updateNavGrid();
+  updateProgress();
+}
+
+/* =============================================
+   ANSWER SELECTION
+   ============================================= */
+function selectAnswer(origIdx, el) {
+  playSelect();
+  answers[currentQ] = origIdx;
+  document.querySelectorAll('.option-item').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  updateNavGrid();
+  updateProgress();
+}
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+function nextQuestion() {
+  playNav();
+  if (currentQ < questions.length-1) renderQuestion(currentQ+1);
+}
+function prevQuestion() {
+  playNav();
+  if (currentQ > 0) renderQuestion(currentQ-1);
+}
+function toggleDoubt() {
+  doubts[currentQ] = !doubts[currentQ];
+  document.getElementById('doubtBtn').classList.toggle('active', doubts[currentQ]);
+  updateNavGrid();
+}
+function goToQuestion(idx) {
+  playNav();
+  renderQuestion(idx);
+}
+
+/* =============================================
+   NAV GRID
+   ============================================= */
+function renderNavGrid() {
+  const grid = document.getElementById('navGrid');
+  grid.innerHTML = '';
+  for (let i=0; i<questions.length; i++) {
+    const btn = document.createElement('div');
+    btn.className = 'nav-num';
+    btn.id = `nav-${i}`;
+    btn.textContent = i+1;
+    btn.onclick = () => goToQuestion(i);
+    grid.appendChild(btn);
+  }
+}
+function updateNavGrid() {
+  for (let i=0; i<questions.length; i++) {
+    const btn = document.getElementById(`nav-${i}`);
+    if (!btn) continue;
+    btn.className = 'nav-num';
+    if (doubts[i]) btn.classList.add('doubt');
+    else if (answers[i] !== -1) btn.classList.add('answered');
+    if (i === currentQ) btn.classList.add('current');
+  }
+}
+
+/* =============================================
+   PROGRESS
+   ============================================= */
+function updateProgress() {
+  const answered = answers.filter(a => a !== -1).length;
+  document.getElementById('answeredCount').textContent = `${answered} dijawab`;
+  document.getElementById('progressFill').style.width = `${(answered/questions.length)*100}%`;
+}
+function updateMotivation() {
+  const m = MOTIVATIONS[Math.floor(Math.random()*MOTIVATIONS.length)];
+  document.getElementById('motivationBar').textContent = m;
+}
+
+/* =============================================
+   MODAL
+   ============================================= */
+function showConfirmModal() {
+  const unanswered = answers.filter(a=>a===-1).length;
+  document.getElementById('confirmModalText').textContent =
+    `Kamu masih memiliki ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri ujian?`;
+  document.getElementById('confirmModal').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('confirmModal').classList.remove('show');
+}
+
+/* =============================================
+   FINISH EXAM
+   ============================================= */
+function finishExam() {
+  closeModal();
+  clearInterval(timerInterval);
+  playFinish();
+
+  // Calculate score
+  let benar = 0;
+  answers.forEach((a, i) => { if (a === questions[i].answer) benar++; });
+  const total = questions.length;
+  const salah = total - benar;
+  const persen = Math.round((benar/total)*100);
+  const nilai = Math.round((benar/total)*100);
+
+  // Predikat
+  let predikat, predikatClass, motivKey;
+  if (nilai >= 90) { predikat='🏆 Sangat Baik'; predikatClass='badge-sangat-baik'; motivKey='sangat_baik'; }
+  else if (nilai >= 75) { predikat='⭐ Baik'; predikatClass='badge-baik'; motivKey='baik'; }
+  else if (nilai >= 60) { predikat='📖 Cukup'; predikatClass='badge-cukup'; motivKey='cukup'; }
+  else { predikat='📝 Perlu Belajar Lagi'; predikatClass='badge-kurang'; motivKey='kurang'; }
+
+  // Fill result page
+  document.getElementById('scoreNum').textContent = nilai;
+  document.getElementById('resultStudentName').textContent = studentName;
+  const badge = document.getElementById('predikatBadge');
+  badge.textContent = predikat; badge.className = 'badge-predikat ' + predikatClass;
+  document.getElementById('statBenar').textContent = benar;
+  document.getElementById('statSalah').textContent = salah;
+  document.getElementById('statPersen').textContent = persen + '%';
+
+  const motivArr = RESULT_MOTIVATIONS[motivKey];
+  document.getElementById('motivResult').textContent = motivArr[Math.floor(Math.random()*motivArr.length)];
+
+  setTimeout(() => {
+    document.getElementById('barBenar').style.width = (benar/total*100) + '%';
+    document.getElementById('barSalah').style.width = (salah/total*100) + '%';
+  }, 300);
+
+  showPage('resultPage');
+
+  // Confetti if good score
+  if (nilai >= 80) launchConfetti();
+}
+
+/* =============================================
+   REVIEW
+   ============================================= */
+function toggleReview() {
+  const sec = document.getElementById('reviewSection');
+  if (sec.style.display === 'none') {
+    sec.style.display = 'block';
+    buildReview();
+  } else {
+    sec.style.display = 'none';
+  }
+}
+function buildReview() {
+  const sec = document.getElementById('reviewSection');
+  sec.innerHTML = '<div class="review-title">📖 Pembahasan Soal</div>';
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const correct = q.answer;
+    const isCorrect = userAns === correct;
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (isCorrect ? 'correct' : 'wrong');
+    const userText = userAns === -1 ? 'Tidak dijawab' : q.options[userAns];
+    div.innerHTML = `
+      <div class="review-q">${i+1}. ${q.text.substring(0,120)}${q.text.length>120?'...':''}</div>
+      <div class="review-answers">
+        <span class="answer-tag ${isCorrect?'correct':'wrong'}">
+          ${isCorrect?'✅':'❌'} Jawabanmu: ${userAns===-1?'Kosong':q.options[userAns]}
+        </span>
+        ${!isCorrect?`<span class="answer-tag correct">✅ Jawaban Benar: ${q.options[correct]}</span>`:''}
+      </div>
+      <div class="review-explanation">💡 ${q.explanation}</div>
+    `;
+    sec.appendChild(div);
+  });
+}
+
+/* =============================================
+   CONFETTI
+   ============================================= */
+function launchConfetti() {
+  const colors = ['#1565C0','#FF6F00','#2E7D32','#C62828','#9C27B0','#F57F17','#00BCD4'];
+  for (let i=0; i<80; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left:${Math.random()*100}vw;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      animation-duration:${2+Math.random()*3}s;
+      animation-delay:${Math.random()*1.5}s;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+    `;
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+}
+
+/* =============================================
+   ANTI-REFRESH
+   ============================================= */
+window.addEventListener('beforeunload', (e) => {
+  if (examStarted) {
+    e.preventDefault();
+    e.returnValue = 'Ujian sedang berlangsung! Jika di-refresh, jawabanmu akan hilang.';
+    return e.returnValue;
+  }
+});
+
+/* =============================================
+   INIT - hide loading screen
+   ============================================= */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const ls = document.getElementById('loadingScreen');
+    ls.style.opacity = '0';
+    ls.style.transition = 'opacity 0.5s ease';
+    setTimeout(() => ls.classList.add('hide'), 500);
+  }, 2600);
+});
+</script>
+</body>
+</html>
